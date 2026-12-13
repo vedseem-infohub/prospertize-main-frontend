@@ -1,7 +1,6 @@
 import Header from "../components/Header";
 import Hero from "../components/Hero";
 import HowWeWork from "../components/HowWeWork";
-import AboutSection from "../components/AboutSection";
 import WhoWeSupport from "../components/WhoWeSupport";
 import OurMethodSection from "../components/OurMethodSection";
 import SelectedInsights from "../components/SelectedInsights";
@@ -16,7 +15,6 @@ export default function Home() {
       <main id="main" className="flex-1">
         <Hero />
         <HowWeWork />
-        <AboutSection />
         <WhoWeSupport />
         <OurMethodSection />
         <PeopleBehindWork />
