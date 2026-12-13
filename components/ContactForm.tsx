@@ -14,23 +14,15 @@ interface FormValues {
   challenge: string;
 }
 
-interface Cf7InvalidField {
-  field?: string;
-  message?: string;
-}
-
-interface Cf7Response {
-  status?: string;
-  message?: string;
-  invalid_fields?: Cf7InvalidField[];
-}
-
-const CF7_FORM_ID = "124";
-const CF7_UNIT_TAG = "wpcf7-f124-p41-o1";
-const CF7_CONTAINER_POST = "41";
-const CF7_ENDPOINT =
-  process.env.NEXT_PUBLIC_CF7_ENDPOINT ??
-  `https://prospertize.com/wp-json/contact-form-7/v1/contact-forms/${CF7_FORM_ID}/feedback`;
+const EMAILJS_ENDPOINT = "https://api.emailjs.com/api/v1.0/email/send";
+const EMAILJS_SERVICE_ID =
+  process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID?.trim() ?? "";
+const EMAILJS_TEMPLATE_ID =
+  process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID?.trim() ?? "";
+const EMAILJS_PUBLIC_KEY =
+  process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY?.trim() ?? "";
+const CONTACT_TO_EMAIL =
+  process.env.NEXT_PUBLIC_CONTACT_TO_EMAIL?.trim() || "care@prospertize.com";
 
 const SUCCESS_MESSAGE =
   "Thank you. Your enquiry has been received. The ProsPertize team will review it and respond using the contact details you provided.";
@@ -65,18 +57,6 @@ const SUPPORT_OPTIONS = [
   "Independent franchisee support",
   "Not sure yet",
 ];
-
-const CF7_FIELD_MAP: Record<string, keyof FormValues> = {
-  "your-name": "name",
-  "your-email": "email",
-  "tel-270": "phone",
-  "text-368": "brandName",
-  "text-579": "city",
-  "select-796": "stage",
-  "text-841": "outletsCount",
-  "select-1": "supportArea",
-  "your-message": "challenge",
-};
 
 const inputClassName =
   "block w-full border border-transparent focus:border-[#d69f38] outline-none bg-white/95 rounded-[12px] px-[12px] py-[10px] text-[15px] md:text-[16px] text-[#3d3d3d] placeholder:text-black/75 transition-colors";
@@ -138,58 +118,75 @@ export default function ContactForm() {
       return;
     }
 
+    if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
+      console.error(
+        "EmailJS is not configured. Set NEXT_PUBLIC_EMAILJS_SERVICE_ID, NEXT_PUBLIC_EMAILJS_TEMPLATE_ID, and NEXT_PUBLIC_EMAILJS_PUBLIC_KEY in .env.local."
+      );
+      setSubmitStatus("failed");
+      setResponseMessage("");
+      return;
+    }
+
     setErrors({});
     setIsSubmitting(true);
     setSubmitStatus("submitting");
     setResponseMessage("");
 
     try {
-      const formData = new FormData();
-      formData.append("_wpcf7", CF7_FORM_ID);
-      formData.append("_wpcf7_version", "6.1.4");
-      formData.append("_wpcf7_locale", "en_US");
-      formData.append("_wpcf7_unit_tag", CF7_UNIT_TAG);
-      formData.append("_wpcf7_container_post", CF7_CONTAINER_POST);
-      formData.append("your-name", values.name.trim());
-      formData.append("your-email", values.email.trim());
-      formData.append("tel-270", values.phone.trim());
-      formData.append("text-368", values.brandName.trim());
-      formData.append("text-579", values.city.trim());
-      formData.append("select-796", values.stage);
-      formData.append("text-841", values.outletsCount.trim());
-      formData.append("select-1", values.supportArea);
-      formData.append("your-message", values.challenge.trim());
+      const name = values.name.trim();
+      const email = values.email.trim();
+      const phone = values.phone.trim() || "Not provided";
+      const brandName = values.brandName.trim() || "Not provided";
+      const city = values.city.trim() || "Not provided";
+      const stage = values.stage || "Not specified";
+      const outletsCount = values.outletsCount.trim() || "Not provided";
+      const supportArea = values.supportArea || "Not specified";
+      const challenge = values.challenge.trim();
 
-      const response = await fetch(CF7_ENDPOINT, {
+      const formattedMessage = [
+        `Name: ${name}`,
+        `Email: ${email}`,
+        `Phone / WhatsApp: ${phone}`,
+        `Restaurant / Brand / Concept Name: ${brandName}`,
+        `City / Market: ${city}`,
+        `Stage of Business: ${stage}`,
+        `Number of Outlets / Units: ${outletsCount}`,
+        `What support are you looking for?: ${supportArea}`,
+        `Current Challenge:\n${challenge}`,
+      ].join("\n");
+
+      const response = await fetch(EMAILJS_ENDPOINT, {
         method: "POST",
-        body: formData,
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          service_id: EMAILJS_SERVICE_ID,
+          template_id: EMAILJS_TEMPLATE_ID,
+          user_id: EMAILJS_PUBLIC_KEY,
+          template_params: {
+            to_email: CONTACT_TO_EMAIL,
+            from_name: name,
+            from_email: email,
+            reply_to: email,
+            name,
+            email,
+            phone,
+            brand_name: brandName,
+            city,
+            stage,
+            outlets_count: outletsCount,
+            support_area: supportArea,
+            challenge,
+            message: formattedMessage,
+          },
+        }),
       });
 
-      const data = (await response.json().catch(() => ({}))) as Cf7Response;
-
-      if (response.ok && data.status === "mail_sent") {
+      if (response.ok) {
         setSubmitStatus("sent");
         setResponseMessage(SUCCESS_MESSAGE);
         setValues(INITIAL_VALUES);
-      } else if (
-        data.status === "validation_failed" &&
-        Array.isArray(data.invalid_fields)
-      ) {
-        const serverErrors: Partial<Record<keyof FormValues, string>> = {};
-        for (const item of data.invalid_fields) {
-          if (item.field && item.message) {
-            const mapped = CF7_FIELD_MAP[item.field];
-            if (mapped) {
-              serverErrors[mapped] = item.message;
-            }
-          }
-        }
-        setErrors(serverErrors);
-        setSubmitStatus("invalid");
-        setResponseMessage(
-          data.message ||
-            "One or more fields have an error. Please check and try again."
-        );
       } else {
         setSubmitStatus("failed");
         setResponseMessage("");
@@ -205,18 +202,18 @@ export default function ContactForm() {
   return (
     <div
       className="wpcf7"
-      id={CF7_UNIT_TAG}
+      id="wpcf7-f124-p41-o1"
       lang="en-US"
       dir="ltr"
-      data-wpcf7-id={CF7_FORM_ID}
+      data-wpcf7-id="124"
     >
-      {/* Screen reader status region matching Contact Form 7 */}
+      {/* Screen reader status region */}
       <div className="screen-reader-response sr-only">
         <p role="status" aria-live="polite" aria-atomic="true">
           {submitStatus === "sent"
             ? SUCCESS_MESSAGE
             : submitStatus === "failed"
-              ? `${ERROR_MESSAGE_PREFIX}care@prospertize.com.`
+              ? `${ERROR_MESSAGE_PREFIX}${CONTACT_TO_EMAIL}.`
               : responseMessage}
         </p>
         {Object.keys(errors).length > 0 && (
@@ -306,11 +303,21 @@ export default function ContactForm() {
             type="tel"
             maxLength={400}
             aria-invalid={Boolean(errors.phone)}
+            aria-describedby={errors.phone ? "contact-phone-error" : undefined}
             placeholder="Enter Phone Number..."
             value={values.phone}
             onChange={(e) => handleChange("phone", e.target.value)}
             className={inputClassName}
           />
+          {errors.phone && (
+            <p
+              id="contact-phone-error"
+              role="alert"
+              className="mt-1 text-[13px] text-red-700 font-medium"
+            >
+              {errors.phone}
+            </p>
+          )}
         </div>
 
         {/* 4. Restaurant / Brand / Concept Name */}
@@ -324,11 +331,23 @@ export default function ContactForm() {
             type="text"
             maxLength={400}
             aria-invalid={Boolean(errors.brandName)}
+            aria-describedby={
+              errors.brandName ? "contact-brand-error" : undefined
+            }
             placeholder="Enter name..."
             value={values.brandName}
             onChange={(e) => handleChange("brandName", e.target.value)}
             className={inputClassName}
           />
+          {errors.brandName && (
+            <p
+              id="contact-brand-error"
+              role="alert"
+              className="mt-1 text-[13px] text-red-700 font-medium"
+            >
+              {errors.brandName}
+            </p>
+          )}
         </div>
 
         {/* 5. City / Market */}
@@ -342,11 +361,21 @@ export default function ContactForm() {
             type="text"
             maxLength={400}
             aria-invalid={Boolean(errors.city)}
+            aria-describedby={errors.city ? "contact-city-error" : undefined}
             placeholder="Enter Your City..."
             value={values.city}
             onChange={(e) => handleChange("city", e.target.value)}
             className={inputClassName}
           />
+          {errors.city && (
+            <p
+              id="contact-city-error"
+              role="alert"
+              className="mt-1 text-[13px] text-red-700 font-medium"
+            >
+              {errors.city}
+            </p>
+          )}
         </div>
 
         {/* 6. Stage of Business */}
@@ -358,6 +387,7 @@ export default function ContactForm() {
             id="contact-stage"
             name="select-796"
             aria-invalid={Boolean(errors.stage)}
+            aria-describedby={errors.stage ? "contact-stage-error" : undefined}
             value={values.stage}
             onChange={(e) => handleChange("stage", e.target.value)}
             className={inputClassName}
@@ -369,6 +399,15 @@ export default function ContactForm() {
               </option>
             ))}
           </select>
+          {errors.stage && (
+            <p
+              id="contact-stage-error"
+              role="alert"
+              className="mt-1 text-[13px] text-red-700 font-medium"
+            >
+              {errors.stage}
+            </p>
+          )}
         </div>
 
         {/* 7. Number of Outlets / Units */}
@@ -382,11 +421,23 @@ export default function ContactForm() {
             type="text"
             maxLength={400}
             aria-invalid={Boolean(errors.outletsCount)}
+            aria-describedby={
+              errors.outletsCount ? "contact-outlets-error" : undefined
+            }
             placeholder="Enter number of outlets / units..."
             value={values.outletsCount}
             onChange={(e) => handleChange("outletsCount", e.target.value)}
             className={inputClassName}
           />
+          {errors.outletsCount && (
+            <p
+              id="contact-outlets-error"
+              role="alert"
+              className="mt-1 text-[13px] text-red-700 font-medium"
+            >
+              {errors.outletsCount}
+            </p>
+          )}
         </div>
 
         {/* 8. What support are you looking for? */}
@@ -398,6 +449,9 @@ export default function ContactForm() {
             id="contact-support"
             name="select-1"
             aria-invalid={Boolean(errors.supportArea)}
+            aria-describedby={
+              errors.supportArea ? "contact-support-error" : undefined
+            }
             value={values.supportArea}
             onChange={(e) => handleChange("supportArea", e.target.value)}
             className={inputClassName}
@@ -409,6 +463,15 @@ export default function ContactForm() {
               </option>
             ))}
           </select>
+          {errors.supportArea && (
+            <p
+              id="contact-support-error"
+              role="alert"
+              className="mt-1 text-[13px] text-red-700 font-medium"
+            >
+              {errors.supportArea}
+            </p>
+          )}
         </div>
 
         {/* 9. Current Challenge* */}
@@ -443,7 +506,7 @@ export default function ContactForm() {
           )}
         </div>
 
-        {/* Single submit button + CF7 spinner */}
+        {/* Single submit button + spinner */}
         <div className="mt-[16px] flex items-center gap-3">
           <button
             type="submit"
@@ -500,7 +563,7 @@ export default function ContactForm() {
           />
         </div>
 
-        {/* Contact Form 7 response / error output region */}
+        {/* Status / error output region */}
         <div
           className={`wpcf7-response-output ${
             submitStatus === "sent"
@@ -519,10 +582,10 @@ export default function ContactForm() {
             <>
               {ERROR_MESSAGE_PREFIX}
               <a
-                href="mailto:care@prospertize.com"
+                href={`mailto:${CONTACT_TO_EMAIL}`}
                 className="underline font-semibold hover:text-black transition-colors"
               >
-                care@prospertize.com
+                {CONTACT_TO_EMAIL}
               </a>
               .
             </>
