@@ -209,6 +209,7 @@ export default function FranchiseOperatingSystemsPage() {
           </div>
         </section> */}
         <section
+          id="franchisors-how-we-work"
           aria-labelledby="about-heading"
           className="mb-[52px] md:mb-[79px]"
         >

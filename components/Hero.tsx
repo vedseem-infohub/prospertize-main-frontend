@@ -29,13 +29,13 @@ export default function Hero() {
           <div className="max-w-[660px]">
             <h1
               id="hero-heading"
-              className="text-[25px] md:text-[35px] font-bold leading-[1.3] text-white mb-[19px] tracking-[-0.01em]"
+              className="text-[22px] md:text-[35px] font-bold leading-[1.3] text-white mb-[10px] tracking-[-0.01em]"
               style={{
                 fontFamily:
                   "var(--font-heading), Montserrat, ui-sans-serif, system-ui, sans-serif",
               }}
             >
-              <span className="block text-[#d69f38] text-[14px] md:text-[18px] font-semibold uppercase mb-[10px] tracking-[0.02em]">
+              <span className="block text-[#d69f38] text-[10px] md:text-[18px] font-semibold uppercase mb-[8px] tracking-[0.02em]">
                 RESTAURANT OPERATING ADVISORY &amp; FRANCHISE SYSTEMS
               </span>
               We work alongside restaurant owners
