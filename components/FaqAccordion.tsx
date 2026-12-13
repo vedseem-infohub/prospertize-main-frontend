@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 export interface FaqItem {
   question: string;
-  answer: string;
+  answer: ReactNode;
 }
 
 interface FaqAccordionProps {
@@ -12,6 +12,7 @@ interface FaqAccordionProps {
   sectionId: string;
   headingId: string;
   heading?: string;
+  footerCta?: ReactNode;
 }
 
 export default function FaqAccordion({
@@ -19,6 +20,7 @@ export default function FaqAccordion({
   sectionId,
   headingId,
   heading = "Frequently asked questions",
+  footerCta,
 }: FaqAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
@@ -79,6 +81,8 @@ export default function FaqAccordion({
             );
           })}
         </div>
+
+        {footerCta && <div className="mt-[26px]">{footerCta}</div>}
       </div>
     </section>
   );

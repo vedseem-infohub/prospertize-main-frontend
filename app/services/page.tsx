@@ -16,55 +16,11 @@ const SERVICE_PATHWAYS = [
     description:
       "For founders building from idea stage who need to convert concept, menu, service style, channels, kitchen logic, and financial assumptions into an executable restaurant operating model.",
     cta: "Explore Concept Blueprint",
-    href: "https://prospertize.com/concept-to-operating-model-blueprint/",
+    href: "/concept-to-operating-model-blueprint",
     image: "/concept-to-operating-model-blueprint-banner.jpg",
     alt: "Concept-to-Operating Model Blueprint",
   },
-  {
-    title: "Founder Operating Reality Diagnostic",
-    description:
-      "For founders who need to understand what is really happening before deciding what to fix.",
-    cta: "Start Diagnostic",
-    href: "https://prospertize.com/founder-operating-reality-diagnostic/",
-    image: "/founder-operating-reality-diagnostic-banner.jpg",
-    alt: "Founder Operating Reality Diagnostic",
-  },
-  {
-    title: "Unit Economics & Margin Discipline Audit",
-    description:
-      "Diagnose unit-level profitability, uncover margin leaks, and strengthen the cost and pricing levers that drive sustainable growth.",
-    cta: "Explore Unit Economics",
-    href: "https://prospertize.com/unit-economics-margin-discipline-audit/",
-    image: "/unit-economics-margin-discipline-audit-banner.jpg",
-    alt: "Unit Economics & Margin Discipline Audit",
-  },
-  {
-    title: "Boardroom-to-Floor Execution",
-    description:
-      "Turn strategy, SOPs, and leadership intent into daily operating discipline.",
-    cta: "Explore Execution",
-    href: "https://prospertize.com/boardroom-to-floor-execution-system/",
-    image: "/boardroom-to-floor-execution-system-banner.jpg",
-    alt: "Boardroom-to-Floor Execution",
-  },
-  {
-    title: "Scale Readiness",
-    description:
-      "Assess whether the brand can grow without multiplying weak systems.",
-    cta: "Explore Scale Readiness",
-    href: "https://prospertize.com/scale-readiness-diagnostic/",
-    image: "/scale-readiness-diagnostic-banner.jpg",
-    alt: "Scale Readiness",
-  },
-  {
-    title: "Restaurant Operating Strategy Blueprint",
-    description:
-      "For brands that need to align concept, menu, service, channels, team structure, unit economics, and execution into one practical operating model.",
-    cta: "Explore",
-    href: "https://prospertize.com/restaurant-operating-strategy-blueprint/",
-    image: "/restaurant-operating-strategy-blueprint-banner.jpg",
-    alt: "Restaurant Operating Strategy Blueprint",
-  },
+
   {
     title: "Franchise Operating Systems & Support",
     description:
@@ -73,6 +29,51 @@ const SERVICE_PATHWAYS = [
     href: "/franchise-operating-systems",
     image: "/franchise-operating-systems-img.jpg",
     alt: "Franchise Operating Systems & Support",
+  },
+  {
+    title: "Founder Operating Reality Diagnostic",
+    description:
+      "For founders who need to understand what is really happening before deciding what to fix.",
+    cta: "Start Diagnostic",
+    href: "/founder-operating-reality-diagnostic",
+    image: "/founder-operating-reality-diagnostic-banner.jpg",
+    alt: "Founder Operating Reality Diagnostic",
+  },
+  {
+    title: "Unit Economics & Margin Discipline Audit",
+    description:
+      "Diagnose unit-level profitability, uncover margin leaks, and strengthen the cost and pricing levers that drive sustainable growth.",
+    cta: "Explore Unit Economics",
+    href: "/unit-economics-margin-discipline-audit",
+    image: "/unit-economics-margin-discipline-audit-banner.jpg",
+    alt: "Unit Economics & Margin Discipline Audit",
+  },
+  {
+    title: "Boardroom-to-Floor Execution",
+    description:
+      "Turn strategy, SOPs, and leadership intent into daily operating discipline.",
+    cta: "Explore Execution",
+    href: "/boardroom-to-floor-execution-system",
+    image: "/boardroom-to-floor-execution-system-banner.jpg",
+    alt: "Boardroom-to-Floor Execution",
+  },
+  {
+    title: "Scale Readiness",
+    description:
+      "Assess whether the brand can grow without multiplying weak systems.",
+    cta: "Explore Scale Readiness",
+    href: "/scale-readiness-diagnostic",
+    image: "/scale-readiness-diagnostic-banner.jpg",
+    alt: "Scale Readiness",
+  },
+  {
+    title: "Restaurant Operating Strategy Blueprint",
+    description:
+      "For brands that need to align concept, menu, service, channels, team structure, unit economics, and execution into one practical operating model.",
+    cta: "Explore",
+    href: "/restaurant-operating-strategy-blueprint",
+    image: "/restaurant-operating-strategy-blueprint-banner.jpg",
+    alt: "Restaurant Operating Strategy Blueprint",
   },
 ];
 

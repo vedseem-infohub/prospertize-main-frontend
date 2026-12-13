@@ -4,7 +4,7 @@ import Link from "next/link";
 const LEADERS = [
   {
     name: "Mohammad Anas",
-    role: "Co-Founder & Operational Advisor",
+    role: "Co-Founder & Strategic Advisor",
     bio: "Three decades of QSR and restaurant experience across frontline operations, multi-unit leadership, launches and operating-system development.",
     image: "/mohammad-anas.jpg",
     alt: "Mohammad Anas Profile Image",

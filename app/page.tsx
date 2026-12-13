@@ -19,8 +19,8 @@ export default function Home() {
         <AboutSection />
         <WhoWeSupport />
         <OurMethodSection />
-        <SelectedInsights />
         <PeopleBehindWork />
+        <SelectedInsights />
         <PreFooterCta />
       </main>
       <Footer />

@@ -34,13 +34,11 @@ const FRANCHISEE_ITEMS = [
 ];
 
 function GoldCta({ href, label }: { href: string; label: string }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="inline-flex items-center bg-[#d69f38] hover:bg-black text-white text-[14px] md:text-[15px] font-semibold rounded-[9px] p-[5px] pl-[15px] transition-colors duration-300 max-w-full"
-    >
+  const isInternal = href.startsWith("/");
+  const className =
+    "inline-flex items-center bg-[#d69f38] hover:bg-black text-white text-[14px] md:text-[15px] font-semibold rounded-[9px] p-[5px] pl-[15px] transition-colors duration-300 max-w-full";
+  const content = (
+    <>
       <span className="text-left leading-snug">{label}</span>
       <span
         className="w-[35px] h-[35px] bg-white rounded-[7px] ml-[14px] inline-flex items-center justify-center shrink-0"
@@ -58,6 +56,25 @@ function GoldCta({ href, label }: { href: string; label: string }) {
           <path d="M4 10h12M11 5l5 5-5 5" />
         </svg>
       </span>
+    </>
+  );
+
+  if (isInternal) {
+    return (
+      <Link href={href} className={className}>
+        {content}
+      </Link>
+    );
+  }
+
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={className}
+    >
+      {content}
     </a>
   );
 }
@@ -106,7 +123,7 @@ export default function FranchiseOperatingSystemsPage() {
 
               <div className="mt-[28px]">
                 <GoldCta
-                  href="https://prospertize.com/contact-us/"
+                  href="/contact-us"
                   label="Discuss a franchise operating challenge"
                 />
               </div>
@@ -163,6 +180,12 @@ export default function FranchiseOperatingSystemsPage() {
               ))}
             </ul>
 
+
+          </div>
+        </section >
+
+        <section id="franchisors-how-we-work" className="scroll-mt-[100px] mb-[52px] md:mb-[79px]">
+          <div className="w-[91%] max-w-[1270px] mx-auto pb-[48px] md:pb-[70px] border-b border-[#dedede]">
             <h3 className="text-[20px] md:text-[25px] font-bold text-[#1c1c1c] mt-[28px] mb-[12px]">
               How we work
             </h3>
@@ -180,7 +203,7 @@ export default function FranchiseOperatingSystemsPage() {
             </p>
 
             <GoldCta
-              href="https://prospertize.com/contact-us/"
+              href="/contact-us"
               label="Discuss franchisor system development"
             />
           </div>
@@ -237,7 +260,7 @@ export default function FranchiseOperatingSystemsPage() {
             </p>
 
             <GoldCta
-              href="https://prospertize.com/contact-us/"
+              href="/contact-us"
               label="Discuss franchisee operating support"
             />
           </div>
@@ -264,7 +287,7 @@ export default function FranchiseOperatingSystemsPage() {
               starting conversation.
             </p>
             <GoldCta
-              href="https://prospertize.com/contact-us/"
+              href="/contact-us"
               label="Start a conversation"
             />
           </div>
