@@ -25,6 +25,10 @@ export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
+  const isSolidHeader =
+    isScrolled ||
+    pathname.startsWith("/news") ||
+    pathname.startsWith("/category");
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 24);
@@ -34,11 +38,10 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isSolidHeader
           ? "bg-[#3d3d3d] py-3.5 shadow-[0_6px_20px_rgba(0,0,0,0.22)]"
           : "bg-[#3d3d3d] xl:bg-transparent py-3.5 xl:py-8"
-      }`}
+        }`}
     >
       <div className="mx-4 sm:mx-6 xl:mx-[43px] flex items-center justify-between gap-4">
         {/* Brand Logo (brightness-0 invert renders logo crisp white on dark header/banner) */}
@@ -69,11 +72,10 @@ export default function Header() {
                     <Link
                       href={item.href}
                       aria-current={isActive ? "page" : undefined}
-                      className={`text-[15px] font-medium transition-colors whitespace-nowrap ${
-                        isActive
+                      className={`text-[15px] font-medium transition-colors whitespace-nowrap ${isActive
                           ? "text-[#d69f38]"
                           : "text-white hover:text-[#d69f38]"
-                      }`}
+                        }`}
                     >
                       {item.label}
                     </Link>
@@ -99,7 +101,7 @@ export default function Header() {
             href="https://www.linkedin.com/in/fnb-strategy-leader/"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="ProsPertize on LinkedIn"
+            aria-label="Mohammad Anas on LinkedIn"
             className="inline-flex items-center justify-center w-8 h-8 rounded-md text-white hover:text-[#d69f38] transition-colors"
           >
             <svg
@@ -112,10 +114,8 @@ export default function Header() {
             </svg>
           </a>
 
-          <a
-            href="https://prospertize.com/contact-us/"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/contact-us"
             className="hidden sm:inline-flex items-center bg-[#d69f38] hover:bg-black text-white text-[15px] font-semibold rounded-[9px] p-[5px] pl-[15px] transition-colors duration-300 whitespace-nowrap"
           >
             <span>Contact Us</span>
@@ -135,7 +135,7 @@ export default function Header() {
                 <path d="M4 10h12M11 5l5 5-5 5" />
               </svg>
             </span>
-          </a>
+          </Link>
 
           <button
             type="button"
@@ -145,14 +145,12 @@ export default function Header() {
             className="xl:hidden w-8 h-8 flex flex-col items-end justify-center gap-1.5 cursor-pointer"
           >
             <span
-              className={`block h-[3px] rounded-full bg-[#d69f38] transition-all duration-200 ${
-                isMenuOpen ? "w-7 rotate-45 translate-y-[9px]" : "w-7"
-              }`}
+              className={`block h-[3px] rounded-full bg-[#d69f38] transition-all duration-200 ${isMenuOpen ? "w-7 rotate-45 translate-y-[9px]" : "w-7"
+                }`}
             />
             <span
-              className={`block h-[3px] rounded-full bg-[#d69f38] transition-all duration-200 ${
-                isMenuOpen ? "w-7 -rotate-45" : "w-5"
-              }`}
+              className={`block h-[3px] rounded-full bg-[#d69f38] transition-all duration-200 ${isMenuOpen ? "w-7 -rotate-45" : "w-5"
+                }`}
             />
           </button>
         </div>
@@ -189,15 +187,13 @@ export default function Header() {
               </li>
             ))}
             <li className="pt-3 sm:hidden">
-              <a
-                href="https://prospertize.com/contact-us/"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/contact-us"
                 onClick={() => setIsMenuOpen(false)}
                 className="inline-flex items-center bg-black text-white text-[14px] font-semibold rounded-[9px] px-4 py-2.5"
               >
                 Contact Us →
-              </a>
+              </Link>
             </li>
           </ul>
         </div>

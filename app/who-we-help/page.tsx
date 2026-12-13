@@ -157,10 +157,8 @@ export default function WhoWeHelpPage() {
             </ul>
 
             <div className="mt-8 md:mt-10 flex justify-center">
-              <a
-                href="https://prospertize.com/contact-us/"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/contact-us"
                 className="inline-flex items-center bg-[#d69f38] hover:bg-black text-white text-[14px] md:text-[15px] font-semibold rounded-[9px] p-[5px] pl-[15px] transition-colors duration-300"
               >
                 <span>Discuss your operating situation</span>
@@ -180,7 +178,7 @@ export default function WhoWeHelpPage() {
                     <path d="M4 10h12M11 5l5 5-5 5" />
                   </svg>
                 </span>
-              </a>
+              </Link>
             </div>
           </div>
         </section>

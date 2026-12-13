@@ -6,19 +6,19 @@ const INSIGHTS = [
     image: "/restaurant-profits.jpeg",
     alt: "Four Operating Leaks That Keep Busy Restaurants Unprofitable",
     title: "Four Operating Leaks That Keep Busy Restaurants Unprofitable",
-    href: "https://prospertize.com/news/the-real-reason-restaurants-lose-money-even-when-they-are-full-2/",
+    href: "/news/the-real-reason-restaurants-lose-money-even-when-they-are-full-2",
   },
   {
     image: "/systems-decid.jpeg",
     alt: "Scale Breaks Restaurants. Systems Decide Which Ones Survive.",
     title: "Scale Breaks Restaurants. Systems Decide Which Ones Survive.",
-    href: "https://prospertize.com/news/scale-breaks-restaurants-systems-decide-which-ones-survive/",
+    href: "/news/scale-breaks-restaurants-systems-decide-which-ones-survive",
   },
   {
     image: "/reason-restaurants.jpeg",
     alt: "The Aggregator Trap: Why Revenue Growth Is Killing Restaurant Profits.",
     title: "The Aggregator Trap: Why Revenue Growth Is Killing Restaurant Profits.",
-    href: "https://prospertize.com/news/the-aggregator-trap-why-revenue-growth-is-killing-restaurant-profits/",
+    href: "/news/the-aggregator-trap-why-revenue-growth-is-killing-restaurant-profits",
   },
 ];
 
@@ -46,14 +46,12 @@ export default function SelectedInsights() {
         </div>
 
         <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[25px] list-none m-0 p-0">
-          {INSIGHTS.map((item) => (
-            <li key={item.title} className="flex">
-              <a
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group w-full flex flex-col justify-between bg-white rounded-[10px] p-[12px] pb-[20px] shadow-[0_0_9px_rgba(0,0,0,0.12)] hover:-translate-y-1 hover:shadow-[0_8px_22px_rgba(0,0,0,0.14)] transition-all duration-200"
-              >
+          {INSIGHTS.map((item) => {
+            const isInternal = item.href.startsWith("/");
+            const cardClass =
+              "group w-full flex flex-col justify-between bg-white rounded-[10px] p-[12px] pb-[20px] shadow-[0_0_9px_rgba(0,0,0,0.12)] hover:-translate-y-1 hover:shadow-[0_8px_22px_rgba(0,0,0,0.14)] transition-all duration-200";
+            const cardInner = (
+              <>
                 <div>
                   <div className="w-full overflow-hidden rounded-[6px] bg-black">
                     <Image
@@ -92,9 +90,28 @@ export default function SelectedInsights() {
                     </span>
                   </span>
                 </div>
-              </a>
-            </li>
-          ))}
+              </>
+            );
+
+            return (
+              <li key={item.title} className="flex">
+                {isInternal ? (
+                  <Link href={item.href} className={cardClass}>
+                    {cardInner}
+                  </Link>
+                ) : (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cardClass}
+                  >
+                    {cardInner}
+                  </a>
+                )}
+              </li>
+            );
+          })}
         </ul>
 
         <div className="mt-8 md:mt-9 flex justify-center">

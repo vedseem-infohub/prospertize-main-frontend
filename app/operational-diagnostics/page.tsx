@@ -80,37 +80,37 @@ const DIAGNOSTIC_PATHWAYS = [
     title: "Founder Operating Reality Diagnostic",
     description:
       "For founders who need to understand what is really happening before deciding what to fix.",
-    href: "https://prospertize.com/founder-operating-reality-diagnostic",
+    href: "/founder-operating-reality-diagnostic",
   },
   {
     title: "Concept-to-Operating Model Blueprint",
     description:
       "For founders building from idea stage who need to turn concept into an executable operating model.",
-    href: "https://prospertize.com/concept-to-operating-model-blueprint",
+    href: "/concept-to-operating-model-blueprint",
   },
   {
     title: "Restaurant Operating Strategy Blueprint",
     description:
       "For brands that need a clear operating model across concept, menu, service, channels, team, and economics.",
-    href: "https://prospertize.com/restaurant-operating-strategy-blueprint",
+    href: "/restaurant-operating-strategy-blueprint",
   },
   {
     title: "Boardroom-to-Floor Execution System",
     description:
       "For teams that understand the plan but struggle to execute consistently during real service pressure.",
-    href: "https://prospertize.com/boardroom-to-floor-execution-system",
+    href: "/boardroom-to-floor-execution-system",
   },
   {
     title: "Unit Economics & Margin Discipline Audit",
     description:
       "For restaurants where sales, cost, labour, discounts, delivery, or pricing are not converting into contribution.",
-    href: "https://prospertize.com/unit-economics-margin-discipline-audit",
+    href: "/unit-economics-margin-discipline-audit",
   },
   {
     title: "Scale Readiness Diagnostic",
     description:
       "For brands preparing to expand, franchise, or add outlets without multiplying hidden weaknesses.",
-    href: "https://prospertize.com/scale-readiness-diagnostic",
+    href: "/scale-readiness-diagnostic",
   },
 ];
 
@@ -123,7 +123,7 @@ const DIAGNOSTICS_FAQS: FaqItem[] = [
   {
     question: "Is this the same as a normal audit?",
     answer:
-      "No. A normal audit usually checks compliance or surface-level gaps. Operational Diagnostics looks for patterns, root causes, and the operating decisions creating the visible problem.",
+      "The purpose is to understand why operating problems occur and what should change. We examine patterns, working conditions, decisions and controls, alongside the available performance information. The scope may complement a compliance, financial or standards audit; it does not replace specialist assurance.",
   },
   {
     question: "When should a founder use Operational Diagnostics?",
@@ -143,13 +143,11 @@ const DIAGNOSTICS_FAQS: FaqItem[] = [
 ];
 
 function GoldCta({ href, label }: { href: string; label: string }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="inline-flex items-center bg-[#d69f38] hover:bg-black text-white text-[14px] md:text-[15px] font-semibold rounded-[9px] p-[5px] pl-[15px] transition-colors duration-300 max-w-full"
-    >
+  const isInternal = href.startsWith("/");
+  const className =
+    "inline-flex items-center bg-[#d69f38] hover:bg-black text-white text-[14px] md:text-[15px] font-semibold rounded-[9px] p-[5px] pl-[15px] transition-colors duration-300 max-w-full";
+  const content = (
+    <>
       <span className="text-left leading-snug">{label}</span>
       <span
         className="w-[35px] h-[35px] bg-white rounded-[7px] ml-[14px] inline-flex items-center justify-center shrink-0"
@@ -167,6 +165,25 @@ function GoldCta({ href, label }: { href: string; label: string }) {
           <path d="M4 10h12M11 5l5 5-5 5" />
         </svg>
       </span>
+    </>
+  );
+
+  if (isInternal) {
+    return (
+      <Link href={href} className={className}>
+        {content}
+      </Link>
+    );
+  }
+
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={className}
+    >
+      {content}
     </a>
   );
 }
@@ -213,7 +230,7 @@ export default function OperationalDiagnosticsPage() {
 
               <div className="mt-[28px] flex flex-col items-start gap-[20px]">
                 <GoldCta
-                  href="https://prospertize.com/contact-us/"
+                  href="/contact-us"
                   label="Discuss this challenge"
                 />
                 <a
@@ -395,15 +412,25 @@ export default function OperationalDiagnosticsPage() {
                     </div>
 
                     <div className="pt-5">
-                      <a
-                        href={pathway.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[#805b19] hover:text-[#d69f38] font-bold underline underline-offset-4 text-[15px] inline-flex items-center gap-2 transition-colors"
-                      >
-                        <span>Explore pathway</span>
-                        <span aria-hidden="true">→</span>
-                      </a>
+                      {pathway.href.startsWith("/") ? (
+                        <Link
+                          href={pathway.href}
+                          className="text-[#805b19] hover:text-[#d69f38] font-bold underline underline-offset-4 text-[15px] inline-flex items-center gap-2 transition-colors"
+                        >
+                          <span>Explore pathway</span>
+                          <span aria-hidden="true">→</span>
+                        </Link>
+                      ) : (
+                        <a
+                          href={pathway.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[#805b19] hover:text-[#d69f38] font-bold underline underline-offset-4 text-[15px] inline-flex items-center gap-2 transition-colors"
+                        >
+                          <span>Explore pathway</span>
+                          <span aria-hidden="true">→</span>
+                        </a>
+                      )}
                     </div>
                   </div>
                 </li>
@@ -436,7 +463,7 @@ export default function OperationalDiagnosticsPage() {
               really happening inside the restaurant.
             </p>
             <GoldCta
-              href="https://prospertize.com/contact-us/"
+              href="/contact-us"
               label="Start a conversation"
             />
           </div>

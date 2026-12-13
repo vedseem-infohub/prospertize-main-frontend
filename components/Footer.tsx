@@ -15,7 +15,7 @@ const FOOTER_LINKS = [
     href: "/operational-diagnostics",
   },
   { label: "Insights", href: "/insights" },
-  { label: "Contact Us", href: "https://prospertize.com/contact-us/" },
+  { label: "Contact Us", href: "/contact-us" },
 ];
 
 export default function Footer() {
@@ -46,10 +46,8 @@ export default function Footer() {
             to strengthen operating judgment, systems and execution.
           </p>
 
-          <a
-            href="https://prospertize.com/contact-us/"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/contact-us"
             className="mt-[22px] lg:mt-[30px] inline-flex items-center gap-3 text-[#d69f38] hover:text-black text-[15px] font-semibold underline underline-offset-4 transition-colors"
           >
             <span>Discuss an operating challenge</span>
@@ -65,7 +63,7 @@ export default function Footer() {
             >
               <path d="M4 10h12M11 5l5 5-5 5" />
             </svg>
-          </a>
+          </Link>
         </div>
 
         {/* Middle Column: Navigation */}

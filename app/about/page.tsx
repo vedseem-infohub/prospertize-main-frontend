@@ -33,6 +33,7 @@ const FOUNDERS = [
     bio: "Mohammad Anas brings three decades of experience across frontline QSR operations, multi-unit leadership, restaurant launches, performance improvement and operating-system development. He works directly with founders and senior teams to connect operating judgment with practical execution.",
     image: "/mohammad-anas.jpg",
     alt: "Mohammad Anas",
+    profile_link: "https://prospertize.com/mohammad-anas"
   },
   {
     name: "Prabhakar",
@@ -40,6 +41,7 @@ const FOUNDERS = [
     bio: "Prabhakar brings an operating perspective across QSR, multiplex and high-volume service environments, connecting guest flow, commercial priorities, facilities and day-to-day execution.",
     image: "/prabhakar.jpg",
     alt: "Prabhakar",
+    profile_link: "https://prospertize.com/prabhakar"
   },
 ];
 
@@ -191,9 +193,8 @@ export default function AboutPage() {
                 return (
                   <li
                     key={founder.name}
-                    className={`flex flex-col ${
-                      isEven ? "lg:flex-row-reverse" : "lg:flex-row"
-                    } justify-between items-center gap-[24px] lg:gap-0`}
+                    className={`flex flex-col ${isEven ? "lg:flex-row-reverse" : "lg:flex-row"
+                      } justify-between items-center gap-[24px] lg:gap-0`}
                   >
                     <div className="w-full lg:w-[41.4%]">
                       <div className="w-full lg:max-w-[83%] rounded-[15px] overflow-hidden border border-[#dededb] bg-white">
@@ -217,6 +218,30 @@ export default function AboutPage() {
                       <p className="text-[15px] md:text-[16px] leading-[1.7] text-[#3d3d3d] font-normal">
                         {founder.bio}
                       </p>
+                      <a
+                        href={founder.profile_link}
+                        // target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center bg-transparent text-[#d69f38] hover:text-black underline underline-offset-4 text-[14px] md:text-[15px] font-semibold py-1.5 pl-0 transition-colors duration-200"
+                      >
+                        <span>View {founder.name}'s Profile</span>
+                        <span
+                          className="w-[28px] h-[28px] ml-2.5 inline-flex items-center justify-center shrink-0"
+                          aria-hidden="true"
+                        >
+                          <svg
+                            viewBox="0 0 20 20"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            className="w-4 h-4"
+                          >
+                            <path d="M4 10h12M11 5l5 5-5 5" />
+                          </svg>
+                        </span>
+                      </a>
                     </div>
                   </li>
                 );
