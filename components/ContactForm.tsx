@@ -19,10 +19,30 @@ const EMAILJS_SERVICE_ID =
   process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID?.trim() ?? "";
 const EMAILJS_TEMPLATE_ID =
   process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID?.trim() ?? "";
+const EMAILJS_AUTOREPLY_TEMPLATE_ID =
+  process.env.NEXT_PUBLIC_EMAILJS_AUTOREPLY_TEMPLATE_ID?.trim() ?? "";
 const EMAILJS_PUBLIC_KEY =
   process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY?.trim() ?? "";
 const CONTACT_TO_EMAIL =
   process.env.NEXT_PUBLIC_CONTACT_TO_EMAIL?.trim() || "care@prospertize.com";
+
+async function sendEmailJsTemplate(
+  templateId: string,
+  templateParams: Record<string, string>
+): Promise<Response> {
+  return fetch(EMAILJS_ENDPOINT, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      service_id: EMAILJS_SERVICE_ID,
+      template_id: templateId,
+      user_id: EMAILJS_PUBLIC_KEY,
+      template_params: templateParams,
+    }),
+  });
+}
 
 const SUCCESS_MESSAGE =
   "Thank you. Your enquiry has been received. The ProsPertize team will review it and respond using the contact details you provided.";
@@ -155,42 +175,70 @@ export default function ContactForm() {
         `Current Challenge:\n${challenge}`,
       ].join("\n");
 
-      const response = await fetch(EMAILJS_ENDPOINT, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          service_id: EMAILJS_SERVICE_ID,
-          template_id: EMAILJS_TEMPLATE_ID,
-          user_id: EMAILJS_PUBLIC_KEY,
-          template_params: {
-            to_email: CONTACT_TO_EMAIL,
-            from_name: name,
-            from_email: email,
-            reply_to: email,
-            name,
-            email,
-            phone,
-            brand_name: brandName,
-            city,
-            stage,
-            outlets_count: outletsCount,
-            support_area: supportArea,
-            challenge,
-            message: formattedMessage,
-          },
-        }),
+      const sharedParams = {
+        name,
+        email,
+        phone,
+        brand_name: brandName,
+        city,
+        stage,
+        outlets_count: outletsCount,
+        support_area: supportArea,
+        challenge,
+        message: formattedMessage,
+      };
+
+      const teamResponse = await sendEmailJsTemplate(EMAILJS_TEMPLATE_ID, {
+        ...sharedParams,
+        to_email: CONTACT_TO_EMAIL,
+        from_name: name,
+        from_email: email,
+        reply_to: email,
       });
 
-      if (response.ok) {
-        setSubmitStatus("sent");
-        setResponseMessage(SUCCESS_MESSAGE);
-        setValues(INITIAL_VALUES);
-      } else {
+      if (!teamResponse.ok) {
+        console.error(
+          "EmailJS team delivery failed:",
+          teamResponse.status,
+          await teamResponse.text()
+        );
         setSubmitStatus("failed");
         setResponseMessage("");
+        return;
       }
+
+      if (EMAILJS_AUTOREPLY_TEMPLATE_ID) {
+        const userResponse = await sendEmailJsTemplate(
+          EMAILJS_AUTOREPLY_TEMPLATE_ID,
+          {
+            ...sharedParams,
+            to_email: email,
+            to_name: name,
+            from_name: "ProsPertize",
+            from_email: CONTACT_TO_EMAIL,
+            reply_to: CONTACT_TO_EMAIL,
+          }
+        );
+
+        if (!userResponse.ok) {
+          console.error(
+            "EmailJS submitter confirmation failed:",
+            userResponse.status,
+            await userResponse.text()
+          );
+          setSubmitStatus("failed");
+          setResponseMessage("");
+          return;
+        }
+      } else {
+        console.warn(
+          "NEXT_PUBLIC_EMAILJS_AUTOREPLY_TEMPLATE_ID is not set; skipped confirmation email to submitter."
+        );
+      }
+
+      setSubmitStatus("sent");
+      setResponseMessage(SUCCESS_MESSAGE);
+      setValues(INITIAL_VALUES);
     } catch {
       setSubmitStatus("failed");
       setResponseMessage("");
