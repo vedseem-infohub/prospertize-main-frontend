@@ -14,15 +14,7 @@ interface FormValues {
   challenge: string;
 }
 
-const EMAILJS_ENDPOINT = "https://api.emailjs.com/api/v1.0/email/send";
-const EMAILJS_SERVICE_ID =
-  process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID?.trim() ?? "";
-const EMAILJS_TEMPLATE_ID =
-  process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID?.trim() ?? "";
-const EMAILJS_PUBLIC_KEY =
-  process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY?.trim() ?? "";
-const CONTACT_TO_EMAIL =
-  process.env.NEXT_PUBLIC_CONTACT_TO_EMAIL?.trim() || "care@prospertize.com";
+const CONTACT_TO_EMAIL = "care@prospertize.com";
 
 const SUCCESS_MESSAGE =
   "Thank you. Your enquiry has been received. The ProsPertize team will review it and respond using the contact details you provided.";
@@ -118,77 +110,33 @@ export default function ContactForm() {
       return;
     }
 
-    if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
-      console.error(
-        "EmailJS is not configured. Set NEXT_PUBLIC_EMAILJS_SERVICE_ID, NEXT_PUBLIC_EMAILJS_TEMPLATE_ID, and NEXT_PUBLIC_EMAILJS_PUBLIC_KEY in .env.local."
-      );
-      setSubmitStatus("failed");
-      setResponseMessage("");
-      return;
-    }
-
     setErrors({});
     setIsSubmitting(true);
     setSubmitStatus("submitting");
     setResponseMessage("");
 
     try {
-      const name = values.name.trim();
-      const email = values.email.trim();
-      const phone = values.phone.trim() || "Not provided";
-      const brandName = values.brandName.trim() || "Not provided";
-      const city = values.city.trim() || "Not provided";
-      const stage = values.stage || "Not specified";
-      const outletsCount = values.outletsCount.trim() || "Not provided";
-      const supportArea = values.supportArea || "Not specified";
-      const challenge = values.challenge.trim();
-
-      const formattedMessage = [
-        `Name: ${name}`,
-        `Email: ${email}`,
-        `Phone / WhatsApp: ${phone}`,
-        `Restaurant / Brand / Concept Name: ${brandName}`,
-        `City / Market: ${city}`,
-        `Stage of Business: ${stage}`,
-        `Number of Outlets / Units: ${outletsCount}`,
-        `What support are you looking for?: ${supportArea}`,
-        `Current Challenge:\n${challenge}`,
-      ].join("\n");
-
-      const response = await fetch(EMAILJS_ENDPOINT, {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          service_id: EMAILJS_SERVICE_ID,
-          template_id: EMAILJS_TEMPLATE_ID,
-          user_id: EMAILJS_PUBLIC_KEY,
-          template_params: {
-            to_email: CONTACT_TO_EMAIL,
-            from_name: name,
-            from_email: email,
-            reply_to: email,
-            name,
-            email,
-            phone,
-            brand_name: brandName,
-            city,
-            stage,
-            outlets_count: outletsCount,
-            support_area: supportArea,
-            challenge,
-            message: formattedMessage,
-          },
+          name: values.name.trim(),
+          email: values.email.trim(),
+          phone: values.phone.trim(),
+          brandName: values.brandName.trim(),
+          city: values.city.trim(),
+          stage: values.stage,
+          outletsCount: values.outletsCount.trim(),
+          supportArea: values.supportArea,
+          challenge: values.challenge.trim(),
         }),
       });
 
       if (!response.ok) {
-        console.error(
-          "EmailJS delivery failed:",
-          response.status,
-          await response.text()
-        );
+        const errorBody = await response.text().catch(() => "");
+        console.error("Contact submission failed:", response.status, errorBody);
         setSubmitStatus("failed");
         setResponseMessage("");
         return;
