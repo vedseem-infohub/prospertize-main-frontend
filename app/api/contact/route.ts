@@ -36,11 +36,47 @@ function escapeHtml(value: string): string {
     .replaceAll("'", "&#39;");
 }
 
+function resolveFromHeader(
+  smtpFrom: string | undefined,
+  smtpUser: string | undefined,
+  fallbackEmail: string
+): string {
+  const email = (smtpUser || fallbackEmail).replace(/[\r\n]+/g, "").trim();
+  const rawFrom = (smtpFrom || "").replace(/[\r\n]+/g, "").trim();
+
+  if (!rawFrom) {
+    return `"ProsPertize Website" <${email}>`;
+  }
+  if (rawFrom.includes("<") && rawFrom.includes(">")) {
+    return rawFrom;
+  }
+  if (rawFrom.includes("@")) {
+    return `"ProsPertize Website" <${rawFrom}>`;
+  }
+  return `"${rawFrom.replaceAll('"', "")}" <${email}>`;
+}
+
+function normalizeSmtpPass(
+  rawPass: string | undefined,
+  host: string | undefined,
+  service: string | undefined
+): string {
+  const trimmed = rawPass?.trim() ?? "";
+  if (!trimmed) return "";
+  const isGmail =
+    host?.toLowerCase().includes("gmail") ||
+    service?.toLowerCase() === "gmail";
+  if (isGmail && /^[a-z]{4}(\s+[a-z]{4}){3}$/i.test(trimmed)) {
+    return trimmed.replace(/\s+/g, "");
+  }
+  return trimmed;
+}
+
 function createTransporter() {
   const host = process.env.SMTP_HOST?.trim();
   const service = process.env.SMTP_SERVICE?.trim();
   const user = process.env.SMTP_USER?.trim();
-  const pass = process.env.SMTP_PASS?.trim();
+  const pass = normalizeSmtpPass(process.env.SMTP_PASS, host, service);
   const port = Number(process.env.SMTP_PORT?.trim() || "587");
   const secure =
     process.env.SMTP_SECURE?.trim() === "true" || port === 465;
@@ -109,8 +145,11 @@ export async function POST(request: Request) {
 
   const toEmail =
     process.env.CONTACT_TO_EMAIL?.trim() || "care@prospertize.com";
-  const fromAddress =
-    process.env.SMTP_FROM?.trim() || process.env.SMTP_USER?.trim() || toEmail;
+  const fromHeader = resolveFromHeader(
+    process.env.SMTP_FROM,
+    process.env.SMTP_USER,
+    toEmail
+  );
 
   const text = [
     "New Contact Us Enquiry - ProsPertize",
@@ -161,7 +200,7 @@ export async function POST(request: Request) {
 
   try {
     await transporter.sendMail({
-      from: `"ProsPertize Website" <${fromAddress}>`,
+      from: fromHeader,
       to: toEmail,
       replyTo: email,
       subject: `New Contact Enquiry from ${name}`,
