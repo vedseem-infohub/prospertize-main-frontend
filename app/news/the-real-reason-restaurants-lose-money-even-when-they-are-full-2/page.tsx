@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 };
 
 const ARTICLE_CONFIG: NewsArticleConfig = {
+  path: "/news/the-real-reason-restaurants-lose-money-even-when-they-are-full-2",
   title: "Four Operating Leaks That Keep Busy Restaurants Unprofitable",
   date: "March 31, 2026",
   image: "/reason-restaurants.jpeg",

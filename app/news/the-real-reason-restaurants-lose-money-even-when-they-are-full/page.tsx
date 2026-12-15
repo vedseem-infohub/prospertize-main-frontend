@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 };
 
 const ARTICLE_CONFIG: NewsArticleConfig = {
+  path: "/news/the-real-reason-restaurants-lose-money-even-when-they-are-full",
   title: "The Real Reason Restaurants Lose Money Even When They Are Full",
   date: "December 26, 2025",
   image: "/blog-6.jpg",

@@ -8,7 +8,7 @@ const LEADERS = [
     bio: "Three decades of QSR and restaurant experience across frontline operations, multi-unit leadership, launches and operating-system development.",
     image: "/mohammad-anas.jpg",
     alt: "Mohammad Anas Profile Image",
-    href: "https://prospertize.com/mohammad-anas/",
+    href: "/mohammad-anas",
   },
   {
     name: "Prabhakar",
@@ -16,7 +16,7 @@ const LEADERS = [
     bio: "Operating experience across QSR, multiplex and high-volume service environments, guest flow and commercial execution.",
     image: "/prabhakar.jpg",
     alt: "Prabhakar Profile Image",
-    href: "https://prospertize.com/prabhakar/",
+    href: "/prabhakar",
   },
 ];
 
@@ -47,14 +47,9 @@ export default function PeopleBehindWork() {
         </div>
 
         <ul className="grid grid-cols-1 lg:grid-cols-2 gap-[30px] lg:gap-10 list-none m-0 p-0">
-          {LEADERS.map((leader) => (
-            <li key={leader.name}>
-              <a
-                href={leader.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block"
-              >
+          {LEADERS.map((leader) => {
+            const cardContent = (
+              <>
                 <div className="border border-[#d69f38]/50 rounded-[13px] overflow-hidden bg-white mb-[14px] lg:mb-[25px]">
                   <Image
                     src={leader.image}
@@ -94,9 +89,28 @@ export default function PeopleBehindWork() {
                     </svg>
                   </span>
                 </div>
-              </a>
-            </li>
-          ))}
+              </>
+            );
+
+            return (
+              <li key={leader.name}>
+                {leader.href.startsWith("/") ? (
+                  <Link href={leader.href} className="group block">
+                    {cardContent}
+                  </Link>
+                ) : (
+                  <a
+                    href={leader.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group block"
+                  >
+                    {cardContent}
+                  </a>
+                )}
+              </li>
+            );
+          })}
         </ul>
 
         <div className="mt-[30px] flex justify-center">

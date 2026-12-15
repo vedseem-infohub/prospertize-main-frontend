@@ -5,9 +5,9 @@ export default function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative m-[10px] sm:m-[15px] mt-[94px] sm:mt-[98px] xl:mt-[15px] mb-[52px] md:mb-[79px] rounded-[15px] overflow-hidden bg-black shadow-[0_0_9px_rgba(0,0,0,0.16)]"
+      className="relative m-0 mt-[96px] mb-[60px] rounded-none sm:m-[15px] sm:mt-[110px] sm:mb-[79px] sm:rounded-[15px] xl:m-[15px] xl:mb-[79px] overflow-hidden bg-black shadow-[0_0_9px_rgba(0,0,0,0.16)]"
     >
-      <div className="relative min-h-[480px] sm:min-h-[560px] xl:h-[95vh] xl:max-h-[760px] w-full flex items-center">
+      <div className="relative min-h-[380px] sm:min-h-[540px] lg:min-h-[650px] xl:h-screen w-full flex items-center">
         {/* Background Hero Banner Image */}
         <Image
           src="/prospertize-hero-banner.jpg"
@@ -15,35 +15,34 @@ export default function Hero() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-right md:object-center"
+          className="object-cover object-center"
         />
 
         {/* Subtle Dark Scrim for Left-Side Copy Contrast */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-black/15"
+          className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-transparent"
         />
 
         {/* Centered Container matching prospertize.com .wrap */}
-        <div className="relative z-10 w-[91%] max-w-[1270px] mx-auto py-14 sm:py-20 xl:pt-24 xl:pb-12">
-          <div className="max-w-[660px]">
+        <div className="relative z-10 w-[91%] max-w-[1270px] mx-auto py-[28px] sm:py-16 xl:pt-20 xl:pb-12">
+          <div className="w-full">
             <h1
               id="hero-heading"
-              className="text-[22px] md:text-[35px] font-bold leading-[1.3] text-white mb-[10px] tracking-[-0.01em]"
+              className="text-[26px] sm:text-[36px] lg:text-[44px] xl:text-[50px] font-bold leading-[1.23] text-white mb-[11px] sm:mb-[10px] tracking-[-0.01em]"
               style={{
-                fontFamily:
-                  "var(--font-heading), Montserrat, ui-sans-serif, system-ui, sans-serif",
+                fontFamily: "var(--font-heading)",
               }}
             >
-              <span className="block text-[#d69f38] text-[10px] md:text-[18px] font-semibold uppercase mb-[8px] tracking-[0.02em]">
+              <span className="block text-[#d69f38] text-[13px] sm:text-[16px] xl:text-[18px] font-semibold uppercase mb-[10px] tracking-[0.02em]">
                 RESTAURANT OPERATING ADVISORY &amp; FRANCHISE SYSTEMS
               </span>
               We work alongside restaurant owners
-              <br />
-              and leaders to build stronger operations
+              <br className="hidden sm:inline" /> and leaders to build stronger
+              operations
             </h1>
 
-            <p className="text-[16px] leading-[1.7] text-white font-normal">
+            <p className="text-[13px] sm:text-[16px] md:text-[18px] leading-[1.7] text-white font-semibold mb-[16px] max-w-[880px]">
               ProsPertize is a principal-led operating advisory firm. We work
               closely with restaurant founders, franchisors and independent
               franchisees to diagnose operating problems, build practical systems
@@ -52,7 +51,7 @@ export default function Hero() {
             </p>
 
             {/* Primary & Secondary CTAs matching .btnFlex */}
-            <div className="flex flex-col items-start pt-4 gap-2.5">
+            <div className="flex flex-col items-start">
               <Link
                 href="/contact-us"
                 className="inline-flex items-center justify-between bg-[#d69f38] hover:bg-black text-white text-[14px] md:text-[15px] font-semibold rounded-[9px] p-[5px] pl-[15px] transition-colors duration-300 shadow-sm max-w-full"
@@ -80,9 +79,8 @@ export default function Hero() {
 
               <a
                 href="/franchise-operating-systems/#franchisors-how-we-work"
-                // target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center bg-transparent text-white hover:text-[#d69f38] underline underline-offset-4 text-[14px] md:text-[15px] font-semibold py-1.5 pl-0 transition-colors duration-200"
+                className="mt-[10px] inline-flex items-center bg-transparent text-white hover:text-[#d69f38] underline underline-offset-4 text-[14px] md:text-[15px] font-semibold py-1.5 pl-0 transition-colors duration-200"
               >
                 <span>See how we work</span>
                 <span

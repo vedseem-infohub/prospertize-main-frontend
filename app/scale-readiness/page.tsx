@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 };
 
 const SCALE_READINESS_CONFIG: ServicePathwayConfig = {
+  path: "/scale-readiness",
   idPrefix: "scale-readiness",
   breadcrumbLabel: "Scale Readiness Diagnostic",
   eyebrow: "SCALE READINESS DIAGNOSTIC",
@@ -17,7 +18,7 @@ const SCALE_READINESS_CONFIG: ServicePathwayConfig = {
   lead: "For restaurant brands preparing to add outlets, franchise, enter new markets, or move from founder-led control to controlled growth.",
   secondaryLinkLabel: "Start with Operational Diagnostics",
   secondaryLinkHref: "/operational-diagnostics",
-  bannerImage: "/scale-readiness-diagnostic-banner.jpg",
+  bannerImage: "/scale-readiness-banner.jpg",
   bannerAlt: "Scale Readiness Diagnostic",
   introHeading: "Growth exposes operating truth",
   introBody:
@@ -150,11 +151,11 @@ const SCALE_READINESS_CONFIG: ServicePathwayConfig = {
     },
     {
       label: "Boardroom-to-Floor Execution System",
-      href: "/boardroom-to-floor-execution-system",
+      href: "/boardroom-to-floor-execution",
     },
     {
       label: "Unit Economics & Margin Discipline Audit",
-      href: "/unit-economics-margin-discipline-audit",
+      href: "/unit-economics",
     },
     {
       label: "Contact",

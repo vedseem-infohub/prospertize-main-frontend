@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 };
 
 const FOUNDER_DIAGNOSTIC_CONFIG: ServicePathwayConfig = {
+  path: "/founder-operating-reality-diagnostic",
   idPrefix: "founder-diagnostic",
   breadcrumbLabel: "Founder Operating Reality Diagnostic",
   eyebrow: "FOUNDER OPERATING REALITY DIAGNOSTIC",
@@ -139,15 +140,15 @@ const FOUNDER_DIAGNOSTIC_CONFIG: ServicePathwayConfig = {
     },
     {
       label: "Boardroom-to-Floor Execution System",
-      href: "/boardroom-to-floor-execution-system",
+      href: "/boardroom-to-floor-execution",
     },
     {
       label: "Unit Economics & Margin Discipline Audit",
-      href: "/unit-economics-margin-discipline-audit",
+      href: "/unit-economics",
     },
     {
       label: "Scale Readiness Diagnostic",
-      href: "/scale-readiness-diagnostic",
+      href: "/scale-readiness",
     },
     {
       label: "Contact",

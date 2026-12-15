@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import Header from "../../../components/Header";
 import Footer from "../../../components/Footer";
+import JsonLd from "../../../components/JsonLd";
+import { buildWebPageSchema } from "../../../lib/structured-data";
 
 export const metadata: Metadata = {
   title:
@@ -29,8 +31,22 @@ const REVENUE_QUALITY_POSTS = [
 ];
 
 export default function RevenueQualityCategoryPage() {
+  const categorySchema = buildWebPageSchema({
+    path: "/category/revenue-quality",
+    name: "Revenue Quality | ProsPertize Insights",
+    description:
+      "ProsPertize works alongside restaurant founders, franchisors and independent franchisees to strengthen operating systems, execution and restaurant performance.",
+    pageType: "CollectionPage",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Insights", path: "/insights" },
+      { name: "Revenue Quality", path: "/category/revenue-quality" },
+    ],
+  });
+
   return (
     <div className="min-h-screen bg-white text-[#3d3d3d] flex flex-col overflow-x-hidden">
+      <JsonLd data={categorySchema} />
       <Header />
       <main id="main" className="flex-1">
         <section

@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 };
 
 const CONCEPT_BLUEPRINT_CONFIG: ServicePathwayConfig = {
+  path: "/concept-to-operating-model-blueprint",
   idPrefix: "blueprint",
   breadcrumbLabel: "Concept-to-Operating Model Blueprint",
   eyebrow: "CONCEPT-TO-OPERATING MODEL BLUEPRINT",
@@ -155,7 +156,7 @@ const CONCEPT_BLUEPRINT_CONFIG: ServicePathwayConfig = {
     },
     {
       label: "Unit Economics & Margin Discipline Audit",
-      href: "/unit-economics-margin-discipline-audit",
+      href: "/unit-economics",
     },
     {
       label: "Contact",

@@ -3,6 +3,8 @@ import Image from "next/image";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import ContactForm from "../../components/ContactForm";
+import JsonLd from "../../components/JsonLd";
+import { buildWebPageSchema } from "../../lib/structured-data";
 
 export const metadata: Metadata = {
   title: "Contact ProsPertize | Discuss an Operating Challenge",
@@ -11,8 +13,23 @@ export const metadata: Metadata = {
 };
 
 export default function ContactUsPage() {
+  const contactSchema = buildWebPageSchema({
+    path: "/contact-us",
+    name: "Contact ProsPertize | Discuss an Operating Challenge",
+    description:
+      "Tell ProsPertize about your restaurant operating challenge, franchise system development needs or independent franchisee support requirements.",
+    pageType: "ContactPage",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Contact Us", path: "/contact-us" },
+    ],
+    image: "/banner-contact-us.jpg",
+    mainEntityId: "/#organization",
+  });
+
   return (
     <div className="min-h-screen bg-white text-[#3d3d3d] flex flex-col overflow-x-hidden">
+      <JsonLd data={contactSchema} />
       <Header />
       <main id="main" className="flex-1">
         {/* Inner Banner (.banner.inr) */}

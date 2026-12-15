@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 };
 
 const ARTICLE_CONFIG: NewsArticleConfig = {
+  path: "/news/menu-engineering-the-hidden-science-behind-profitable-menus",
   title: "Menu Engineering: The Hidden Science Behind Profitable Menus",
   date: "December 26, 2025",
   image: "/blog-3.jpg",

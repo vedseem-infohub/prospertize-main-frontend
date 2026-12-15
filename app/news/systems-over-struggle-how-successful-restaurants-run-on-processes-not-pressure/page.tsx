@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 };
 
 const ARTICLE_CONFIG: NewsArticleConfig = {
+  path: "/news/systems-over-struggle-how-successful-restaurants-run-on-processes-not-pressure",
   title:
     "Systems Over Struggle: How Successful Restaurants Run on Processes, Not Pressure",
   date: "December 26, 2025",

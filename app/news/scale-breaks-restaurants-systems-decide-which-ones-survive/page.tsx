@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 };
 
 const ARTICLE_CONFIG: NewsArticleConfig = {
+  path: "/news/scale-breaks-restaurants-systems-decide-which-ones-survive",
   title: "Scale Breaks Restaurants. Systems Decide Which Ones Survive.",
   date: "March 31, 2026",
   image: "/systems-decid.jpeg",
