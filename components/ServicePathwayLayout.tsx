@@ -3,6 +3,9 @@ import Link from "next/link";
 import Header from "./Header";
 import Footer from "./Footer";
 import FaqAccordion, { type FaqItem } from "./FaqAccordion";
+import JsonLd from "./JsonLd";
+import { buildContactHref } from "../lib/contact-links";
+import { buildWebPageSchema } from "../lib/structured-data";
 
 export interface PathwayCard {
   title: string;
@@ -15,6 +18,7 @@ export interface RelatedPathway {
 }
 
 export interface ServicePathwayConfig {
+  path?: string;
   idPrefix: string;
   breadcrumbLabel: string;
   eyebrow: string;
@@ -99,13 +103,14 @@ export default function ServicePathwayLayout({
   config: ServicePathwayConfig;
 }) {
   const {
+    path,
     idPrefix,
     breadcrumbLabel,
     eyebrow,
     title,
     lead,
     primaryCtaLabel = "Discuss this challenge",
-    primaryCtaHref = "/contact-us",
+    primaryCtaHref,
     secondaryLinkLabel,
     secondaryLinkHref,
     bannerImage,
@@ -128,12 +133,38 @@ export default function ServicePathwayLayout({
     finalHeading,
     finalBody,
     finalCtaLabel = "Start a conversation",
-    finalCtaHref = "/contact-us",
+    finalCtaHref,
     relatedPathways,
   } = config;
 
+  const serviceContactHref = buildContactHref({
+    support: "Restaurant operating advisory",
+    service: breadcrumbLabel,
+  });
+  const resolvedPrimaryCtaHref = primaryCtaHref ?? serviceContactHref;
+  const resolvedFinalCtaHref = finalCtaHref ?? serviceContactHref;
+
+  const pageSchema = path
+    ? buildWebPageSchema({
+        path,
+        name: `${breadcrumbLabel} | ProsPertize`,
+        description: lead,
+        breadcrumbs: [
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+          { name: breadcrumbLabel, path },
+        ],
+        image: bannerImage,
+        service: {
+          name: breadcrumbLabel,
+          description: lead,
+        },
+      })
+    : null;
+
   return (
     <div className="min-h-screen bg-white text-[#3d3d3d] flex flex-col overflow-x-hidden">
+      {pageSchema && <JsonLd data={pageSchema} />}
       <Header />
       <main id="main" className="flex-1">
         {/* Hero Split Section */}
@@ -169,7 +200,7 @@ export default function ServicePathwayLayout({
               </p>
 
               <div className="mt-[28px] flex flex-col items-start gap-[20px]">
-                <GoldCta href={primaryCtaHref} label={primaryCtaLabel} />
+                <GoldCta href={resolvedPrimaryCtaHref} label={primaryCtaLabel} />
                 <Link
                   href={secondaryLinkHref}
                   className="text-[#f2cc83] hover:text-white font-bold underline underline-offset-4 text-[15px] inline-flex items-center gap-2 transition-colors"
@@ -430,7 +461,7 @@ export default function ServicePathwayLayout({
             <p className="text-[15px] md:text-[18px] leading-[1.7] text-white/95 max-w-[780px] mb-[26px]">
               {finalBody}
             </p>
-            <GoldCta href={finalCtaHref} label={finalCtaLabel} />
+            <GoldCta href={resolvedFinalCtaHref} label={finalCtaLabel} />
           </div>
         </section>
 
@@ -444,18 +475,22 @@ export default function ServicePathwayLayout({
           </h2>
           <ul className="flex flex-wrap gap-[10px] list-none m-0 p-0">
             {relatedPathways.map((pathway) => {
-              const isInternal = pathway.href.startsWith("/");
+              const resolvedHref =
+                pathway.href === "/contact-us"
+                  ? serviceContactHref
+                  : pathway.href;
+              const isInternal = resolvedHref.startsWith("/");
               const pillClass =
                 "block bg-[#f1f1f1] hover:bg-[#e7e2d6] text-[#3d3d3d] px-[10px] py-[8px] border border-[#dcdcdc] rounded-[8px] text-[14px] leading-normal transition-colors";
               return (
                 <li key={pathway.label}>
                   {isInternal ? (
-                    <Link href={pathway.href} className={pillClass}>
+                    <Link href={resolvedHref} className={pillClass}>
                       {pathway.label}
                     </Link>
                   ) : (
                     <a
-                      href={pathway.href}
+                      href={resolvedHref}
                       target="_blank"
                       rel="noopener noreferrer"
                       className={pillClass}

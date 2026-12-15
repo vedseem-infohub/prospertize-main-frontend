@@ -4,6 +4,9 @@ import Link from "next/link";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import FaqAccordion, { type FaqItem } from "../../components/FaqAccordion";
+import JsonLd from "../../components/JsonLd";
+import { buildContactHref } from "../../lib/contact-links";
+import { buildWebPageSchema } from "../../lib/structured-data";
 
 export const metadata: Metadata = {
   title: "Operational Diagnostics | ProsPertize",
@@ -98,19 +101,19 @@ const DIAGNOSTIC_PATHWAYS = [
     title: "Boardroom-to-Floor Execution System",
     description:
       "For teams that understand the plan but struggle to execute consistently during real service pressure.",
-    href: "/boardroom-to-floor-execution-system",
+    href: "/boardroom-to-floor-execution",
   },
   {
     title: "Unit Economics & Margin Discipline Audit",
     description:
       "For restaurants where sales, cost, labour, discounts, delivery, or pricing are not converting into contribution.",
-    href: "/unit-economics-margin-discipline-audit",
+    href: "/unit-economics",
   },
   {
     title: "Scale Readiness Diagnostic",
     description:
       "For brands preparing to expand, franchise, or add outlets without multiplying hidden weaknesses.",
-    href: "/scale-readiness-diagnostic",
+    href: "/scale-readiness",
   },
 ];
 
@@ -189,8 +192,26 @@ function GoldCta({ href, label }: { href: string; label: string }) {
 }
 
 export default function OperationalDiagnosticsPage() {
+  const diagnosticsSchema = buildWebPageSchema({
+    path: "/operational-diagnostics",
+    name: "Operational Diagnostics | ProsPertize",
+    description:
+      "Operational Diagnostics before operating decisions: diagnose execution, unit economics, channels, people, guest experience, and scale readiness.",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Operational Diagnostics", path: "/operational-diagnostics" },
+    ],
+    image: "/operational-diagnostics-banner.jpg",
+    service: {
+      name: "Operational Diagnostics",
+      description:
+        "Structured restaurant operational diagnostics across execution reality, unit economics, channels, people capability, guest experience, and scale readiness.",
+    },
+  });
+
   return (
     <div className="min-h-screen bg-white text-[#3d3d3d] flex flex-col overflow-x-hidden">
+      <JsonLd data={diagnosticsSchema} />
       <Header />
       <main id="main" className="flex-1">
         {/* Hero Split Section */}
@@ -230,7 +251,10 @@ export default function OperationalDiagnosticsPage() {
 
               <div className="mt-[28px] flex flex-col items-start gap-[20px]">
                 <GoldCta
-                  href="/contact-us"
+                  href={buildContactHref({
+                    support: "Restaurant operating advisory",
+                    service: "Operational Diagnostics",
+                  })}
                   label="Discuss this challenge"
                 />
                 <a
@@ -463,7 +487,10 @@ export default function OperationalDiagnosticsPage() {
               really happening inside the restaurant.
             </p>
             <GoldCta
-              href="/contact-us"
+              href={buildContactHref({
+                support: "Restaurant operating advisory",
+                service: "Operational Diagnostics",
+              })}
               label="Start a conversation"
             />
           </div>

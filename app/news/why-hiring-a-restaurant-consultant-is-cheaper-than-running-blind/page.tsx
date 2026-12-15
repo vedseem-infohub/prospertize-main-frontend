@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 };
 
 const ARTICLE_CONFIG: NewsArticleConfig = {
+  path: "/news/why-hiring-a-restaurant-consultant-is-cheaper-than-running-blind",
   title: "Why Hiring a Restaurant Consultant Is Cheaper Than Running Blind",
   date: "December 26, 2025",
   image: "/blog-4.jpg",

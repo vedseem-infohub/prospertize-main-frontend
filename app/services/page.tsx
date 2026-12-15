@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
+import JsonLd from "../../components/JsonLd";
+import { buildWebPageSchema } from "../../lib/structured-data";
 
 export const metadata: Metadata = {
   title: "Services | ProsPertize",
@@ -44,7 +46,7 @@ const SERVICE_PATHWAYS = [
     description:
       "Diagnose unit-level profitability, uncover margin leaks, and strengthen the cost and pricing levers that drive sustainable growth.",
     cta: "Explore Unit Economics",
-    href: "/unit-economics-margin-discipline-audit",
+    href: "/unit-economics",
     image: "/unit-economics-margin-discipline-audit-banner.jpg",
     alt: "Unit Economics & Margin Discipline Audit",
   },
@@ -53,8 +55,8 @@ const SERVICE_PATHWAYS = [
     description:
       "Turn strategy, SOPs, and leadership intent into daily operating discipline.",
     cta: "Explore Execution",
-    href: "/boardroom-to-floor-execution-system",
-    image: "/boardroom-to-floor-execution-system-banner.jpg",
+    href: "/boardroom-to-floor-execution",
+    image: "/boardroom-to-floor-execution-banner.jpg",
     alt: "Boardroom-to-Floor Execution",
   },
   {
@@ -62,7 +64,7 @@ const SERVICE_PATHWAYS = [
     description:
       "Assess whether the brand can grow without multiplying weak systems.",
     cta: "Explore Scale Readiness",
-    href: "/scale-readiness-diagnostic",
+    href: "/scale-readiness",
     image: "/scale-readiness-diagnostic-banner.jpg",
     alt: "Scale Readiness",
   },
@@ -78,8 +80,22 @@ const SERVICE_PATHWAYS = [
 ];
 
 export default function ServicesPage() {
+  const servicesSchema = buildWebPageSchema({
+    path: "/services",
+    name: "Services | ProsPertize",
+    description:
+      "Explore ProsPertize service pathways across restaurant operating strategy, operational diagnostics, unit economics audits, boardroom-to-floor execution, scale readiness, and franchise systems.",
+    pageType: "CollectionPage",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Services", path: "/services" },
+    ],
+    image: "/banner-blog-detailed.jpg",
+  });
+
   return (
     <div className="min-h-screen bg-white text-[#3d3d3d] flex flex-col overflow-x-hidden">
+      <JsonLd data={servicesSchema} />
       <Header />
       <main id="main" className="flex-1">
         {/* Inner Banner (.banner.inr) */}

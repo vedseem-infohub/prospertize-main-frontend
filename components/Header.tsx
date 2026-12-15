@@ -28,7 +28,9 @@ export default function Header() {
   const isSolidHeader =
     isScrolled ||
     pathname.startsWith("/news") ||
-    pathname.startsWith("/category");
+    pathname.startsWith("/category") ||
+    pathname.startsWith("/mohammad-anas") ||
+    pathname.startsWith("/prabhakar");
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 24);
@@ -61,7 +63,7 @@ export default function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav aria-label="Main navigation" className="hidden xl:block">
+        <nav aria-label="Main navigation" className="hidden xl:block font-sans">
           <ul className="flex items-center gap-7 2xl:gap-9 list-none m-0 p-0">
             {NAV_ITEMS.map((item) => {
               const isInternal = item.href.startsWith("/");
@@ -72,7 +74,7 @@ export default function Header() {
                     <Link
                       href={item.href}
                       aria-current={isActive ? "page" : undefined}
-                      className={`text-[15px] font-medium transition-colors whitespace-nowrap ${isActive
+                      className={`text-[15px] xl:text-[16px] font-normal transition-colors whitespace-nowrap ${isActive
                           ? "text-[#d69f38]"
                           : "text-white hover:text-[#d69f38]"
                         }`}
@@ -84,7 +86,7 @@ export default function Header() {
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[15px] font-medium text-white hover:text-[#d69f38] transition-colors whitespace-nowrap"
+                      className="text-[15px] xl:text-[16px] font-normal text-white hover:text-[#d69f38] transition-colors whitespace-nowrap"
                     >
                       {item.label}
                     </a>

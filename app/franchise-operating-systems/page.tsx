@@ -4,6 +4,9 @@ import Link from "next/link";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import FranchiseFaq from "../../components/FranchiseFaq";
+import JsonLd from "../../components/JsonLd";
+import { buildContactHref } from "../../lib/contact-links";
+import { buildWebPageSchema } from "../../lib/structured-data";
 
 export const metadata: Metadata = {
   title: "Franchise Operating Systems & Support | ProsPertize",
@@ -80,8 +83,30 @@ function GoldCta({ href, label }: { href: string; label: string }) {
 }
 
 export default function FranchiseOperatingSystemsPage() {
+  const franchiseSchema = buildWebPageSchema({
+    path: "/franchise-operating-systems",
+    name: "Franchise Operating Systems & Support | ProsPertize",
+    description:
+      "Practical operating support for franchisors and independent franchisees: operating architecture, SOPs, training pathways, onboarding, and outlet performance.",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Services", path: "/services" },
+      {
+        name: "Franchise Operating Systems & Support",
+        path: "/franchise-operating-systems",
+      },
+    ],
+    image: "/franchise-operating-systems-img.jpg",
+    service: {
+      name: "Franchise Operating Systems & Support",
+      description:
+        "Operating architecture, brand standards, SOPs, onboarding systems, and outlet-level support for franchisors and independent franchisees.",
+    },
+  });
+
   return (
     <div className="min-h-screen bg-white text-[#3d3d3d] flex flex-col overflow-x-hidden">
+      <JsonLd data={franchiseSchema} />
       <Header />
       <main id="main" className="flex-1">
         {/* Hero Split Section matching .hero / .pp-hero-grid */}
@@ -123,7 +148,9 @@ export default function FranchiseOperatingSystemsPage() {
 
               <div className="mt-[28px]">
                 <GoldCta
-                  href="/contact-us"
+                  href={buildContactHref({
+                    service: "Franchise Operating Systems & Support",
+                  })}
                   label="Discuss a franchise operating challenge"
                 />
               </div>
@@ -148,7 +175,7 @@ export default function FranchiseOperatingSystemsPage() {
           aria-labelledby="franchisors-heading"
           className="scroll-mt-[100px] mb-[52px] md:mb-[79px]"
         >
-          <div className="w-[91%] max-w-[1270px] mx-auto pb-[48px] md:pb-[70px] border-b border-[#dedede]">
+          <div className="w-[91%] max-w-[1270px] mx-auto ">
             <h2
               id="franchisors-heading"
               className="text-[25px] md:text-[35px] font-bold leading-[1.3] text-[#1c1c1c] mb-[19px] tracking-[-0.01em]"
@@ -165,7 +192,7 @@ export default function FranchiseOperatingSystemsPage() {
             <h3 className="text-[20px] md:text-[25px] font-bold text-[#1c1c1c] mt-[28px] mb-[14px]">
               What the work can include
             </h3>
-            <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 md:gap-4 list-none m-0 p-0 mb-[28px]">
+            <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 md:gap-4 list-none m-0 p-0">
               {FRANCHISOR_ITEMS.map((item) => (
                 <li
                   key={item}
@@ -208,8 +235,12 @@ export default function FranchiseOperatingSystemsPage() {
             />
           </div>
         </section> */}
+        <section id="franchisors-how-we-work" className="mb-10 bg-white h-8 w9" >
+
+        </section>
+
+
         <section
-          id="franchisors-how-we-work"
           aria-labelledby="about-heading"
           className="mb-[52px] md:mb-[79px]"
         >
@@ -281,7 +312,11 @@ export default function FranchiseOperatingSystemsPage() {
                 </a>
               </div> */}
               <GoldCta
-                href="/contact-us"
+                href={buildContactHref({
+                  stage: "Franchisor / preparing to franchise",
+                  support: "Franchisor operating systems",
+                  service: "Franchisor Operating Systems",
+                })}
                 label="Discuss franchisor system development"
               />
             </div>
@@ -358,7 +393,11 @@ export default function FranchiseOperatingSystemsPage() {
             </p>
 
             <GoldCta
-              href="/contact-us"
+              href={buildContactHref({
+                stage: "Independent franchisee",
+                support: "Independent franchisee support",
+                service: "Independent Franchisee Support",
+              })}
               label="Discuss franchisee operating support"
             />
           </div>
@@ -385,7 +424,9 @@ export default function FranchiseOperatingSystemsPage() {
               starting conversation.
             </p>
             <GoldCta
-              href="/contact-us"
+              href={buildContactHref({
+                service: "Franchise Operating Systems & Support",
+              })}
               label="Start a conversation"
             />
           </div>

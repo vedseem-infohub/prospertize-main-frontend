@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import Header from "./Header";
 import Footer from "./Footer";
+import JsonLd from "./JsonLd";
+import { buildArticleSchema } from "../lib/structured-data";
 
 export interface NewsRelatedItem {
   title: string;
@@ -17,7 +19,9 @@ export interface NewsCategoryItem {
 }
 
 export interface NewsArticleConfig {
+  path?: string;
   title: string;
+  description?: string;
   date: string;
   image: string;
   imageWidth?: number;
@@ -98,7 +102,9 @@ export default function NewsArticleLayout({
   config: NewsArticleConfig;
 }) {
   const {
+    path,
     title,
+    description,
     date,
     image,
     imageWidth = 279,
@@ -109,8 +115,24 @@ export default function NewsArticleLayout({
     relatedPosts = DEFAULT_RELATED_POSTS,
   } = config;
 
+  const articleSchema = path
+    ? buildArticleSchema({
+        path,
+        title,
+        description:
+          description ||
+          `${title} — ProsPertize Insights on restaurant operating strategy and systems.`,
+        date,
+        image,
+        imageWidth,
+        imageHeight,
+        categories,
+      })
+    : null;
+
   return (
     <div className="min-h-screen bg-white text-[#3d3d3d] flex flex-col overflow-x-hidden">
+      {articleSchema && <JsonLd data={articleSchema} />}
       <Header />
       <main id="main" className="flex-1">
         <section

@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 };
 
 const ARTICLE_CONFIG: NewsArticleConfig = {
+  path: "/news/from-passion-to-profit-turning-a-restaurant-dream-into-a-sustainable-business",
   title:
     "From Passion to Profit: Turning a Restaurant Dream into a Sustainable Business",
   date: "December 26, 2025",

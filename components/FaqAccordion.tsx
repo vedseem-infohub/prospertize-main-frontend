@@ -41,6 +41,8 @@ export default function FaqAccordion({
         <div className="max-w-[750px] flex flex-col gap-[10px]">
           {items.map((item, idx) => {
             const isOpen = openIndex === idx;
+            const buttonId = `${sectionId}-btn-${idx}`;
+            const panelId = `${sectionId}-panel-${idx}`;
             return (
               <div
                 key={item.question}
@@ -48,9 +50,9 @@ export default function FaqAccordion({
               >
                 <button
                   type="button"
-                  id={`${sectionId}-btn-${idx}`}
+                  id={buttonId}
                   aria-expanded={isOpen}
-                  aria-controls={`${sectionId}-panel-${idx}`}
+                  aria-controls={panelId}
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                   className="w-full relative text-left px-[22px] sm:px-[30px] py-[18.5px] pr-[54px] text-[16px] font-semibold text-[#626262] cursor-pointer flex items-center"
                 >
@@ -65,18 +67,19 @@ export default function FaqAccordion({
                   </span>
                 </button>
 
-                {isOpen && (
-                  <div
-                    id={`${sectionId}-panel-${idx}`}
-                    role="region"
-                    aria-labelledby={`${sectionId}-btn-${idx}`}
-                    className="px-[22px] sm:px-[30px] pb-[20px]"
-                  >
-                    <p className="text-[16px] leading-[1.7] text-[#626262]">
-                      {item.answer}
-                    </p>
-                  </div>
-                )}
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={buttonId}
+                  hidden={!isOpen}
+                  className={`px-[22px] sm:px-[30px] pb-[20px] ${
+                    isOpen ? "block" : "hidden"
+                  }`}
+                >
+                  <p className="text-[16px] leading-[1.7] text-[#626262]">
+                    {item.answer}
+                  </p>
+                </div>
               </div>
             );
           })}

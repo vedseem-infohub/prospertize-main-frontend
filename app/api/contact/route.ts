@@ -11,6 +11,7 @@ interface ContactPayload {
   outletsCount?: unknown;
   supportArea?: unknown;
   challenge?: unknown;
+  selectedService?: unknown;
 }
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -121,6 +122,7 @@ export async function POST(request: Request) {
   const outletsCount = sanitizeSingleLine(body.outletsCount, "Not provided");
   const supportArea = sanitizeSingleLine(body.supportArea, "Not specified");
   const challenge = sanitizeMultiLine(body.challenge, "");
+  const selectedService = sanitizeSingleLine(body.selectedService, "");
 
   if (!name || !email || !EMAIL_REGEX.test(email) || !challenge) {
     return NextResponse.json(
@@ -154,6 +156,7 @@ export async function POST(request: Request) {
   const text = [
     "New Contact Us Enquiry - ProsPertize",
     "======================================",
+    ...(selectedService ? [`Selected Service: ${selectedService}`] : []),
     `1. Name: ${name}`,
     `2. Email: ${email}`,
     `3. Phone / WhatsApp: ${phone}`,
@@ -166,6 +169,9 @@ export async function POST(request: Request) {
   ].join("\n\n");
 
   const rows: Array<[string, string]> = [
+    ...(selectedService
+      ? ([["Selected Service", selectedService]] as Array<[string, string]>)
+      : []),
     ["Name", name],
     ["Email", email],
     ["Phone / WhatsApp", phone],

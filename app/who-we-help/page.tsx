@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
+import JsonLd from "../../components/JsonLd";
+import { buildWebPageSchema } from "../../lib/structured-data";
 
 export const metadata: Metadata = {
   title: "Who We Help | ProsPertize",
@@ -42,8 +44,21 @@ const HELP_GROUPS = [
 ];
 
 export default function WhoWeHelpPage() {
+  const whoWeHelpSchema = buildWebPageSchema({
+    path: "/who-we-help",
+    name: "Who We Help | ProsPertize",
+    description:
+      "ProsPertize works with restaurant founders, multi-unit operators, franchisors, and independent franchisees who need practical operating judgment, systems, or performance support.",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Who We Help", path: "/who-we-help" },
+    ],
+    image: "/banner-blog-detailed.jpg",
+  });
+
   return (
     <div className="min-h-screen bg-white text-[#3d3d3d] flex flex-col overflow-x-hidden">
+      <JsonLd data={whoWeHelpSchema} />
       <Header />
       <main id="main" className="flex-1">
         {/* Inner Page Banner matching .banner.inr */}

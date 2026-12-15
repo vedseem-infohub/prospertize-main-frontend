@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
+import JsonLd from "../../components/JsonLd";
+import { buildWebPageSchema } from "../../lib/structured-data";
 
 export const metadata: Metadata = {
   title: "About Us | ProsPertize",
@@ -33,7 +36,7 @@ const FOUNDERS = [
     bio: "Mohammad Anas brings three decades of experience across frontline QSR operations, multi-unit leadership, restaurant launches, performance improvement and operating-system development. He works directly with founders and senior teams to connect operating judgment with practical execution.",
     image: "/mohammad-anas.jpg",
     alt: "Mohammad Anas",
-    profile_link: "https://prospertize.com/mohammad-anas"
+    profile_link: "/mohammad-anas",
   },
   {
     name: "Prabhakar",
@@ -41,13 +44,28 @@ const FOUNDERS = [
     bio: "Prabhakar brings an operating perspective across QSR, multiplex and high-volume service environments, connecting guest flow, commercial priorities, facilities and day-to-day execution.",
     image: "/prabhakar.jpg",
     alt: "Prabhakar",
-    profile_link: "https://prospertize.com/prabhakar"
+    profile_link: "/prabhakar",
   },
 ];
 
 export default function AboutPage() {
+  const aboutSchema = buildWebPageSchema({
+    path: "/about",
+    name: "About Us | ProsPertize",
+    description:
+      "ProsPertize works alongside restaurant founders, owners and operating leaders, bringing practical experience, independent judgment, and direct involvement.",
+    pageType: "AboutPage",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "About Us", path: "/about" },
+    ],
+    image: "/about-banner.jpg",
+    mainEntityId: "/#organization",
+  });
+
   return (
     <div className="min-h-screen bg-white text-[#3d3d3d] flex flex-col overflow-x-hidden">
+      <JsonLd data={aboutSchema} />
       <Header />
       <main id="main" className="flex-1">
         {/* Inner Banner (.banner.inr) */}
@@ -190,6 +208,29 @@ export default function AboutPage() {
             <ul className="flex flex-col gap-[40px] lg:gap-[50px] list-none m-0 p-0">
               {FOUNDERS.map((founder, idx) => {
                 const isEven = idx % 2 === 1;
+                const linkClasses =
+                  "inline-flex items-center bg-transparent text-[#d69f38] hover:text-black underline underline-offset-4 text-[14px] md:text-[15px] font-semibold py-1.5 pl-0 transition-colors duration-200";
+                const linkContent = (
+                  <>
+                    <span>View {founder.name}&apos;s Profile</span>
+                    <span
+                      className="w-[28px] h-[28px] ml-2.5 inline-flex items-center justify-center shrink-0"
+                      aria-hidden="true"
+                    >
+                      <svg
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="w-4 h-4"
+                      >
+                        <path d="M4 10h12M11 5l5 5-5 5" />
+                      </svg>
+                    </span>
+                  </>
+                );
                 return (
                   <li
                     key={founder.name}
@@ -218,30 +259,19 @@ export default function AboutPage() {
                       <p className="text-[15px] md:text-[16px] leading-[1.7] text-[#3d3d3d] font-normal">
                         {founder.bio}
                       </p>
-                      <a
-                        href={founder.profile_link}
-                        // target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center bg-transparent text-[#d69f38] hover:text-black underline underline-offset-4 text-[14px] md:text-[15px] font-semibold py-1.5 pl-0 transition-colors duration-200"
-                      >
-                        <span>View {founder.name}'s Profile</span>
-                        <span
-                          className="w-[28px] h-[28px] ml-2.5 inline-flex items-center justify-center shrink-0"
-                          aria-hidden="true"
+                      {founder.profile_link.startsWith("/") ? (
+                        <Link href={founder.profile_link} className={linkClasses}>
+                          {linkContent}
+                        </Link>
+                      ) : (
+                        <a
+                          href={founder.profile_link}
+                          rel="noopener noreferrer"
+                          className={linkClasses}
                         >
-                          <svg
-                            viewBox="0 0 20 20"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2.2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="w-4 h-4"
-                          >
-                            <path d="M4 10h12M11 5l5 5-5 5" />
-                          </svg>
-                        </span>
-                      </a>
+                          {linkContent}
+                        </a>
+                      )}
                     </div>
                   </li>
                 );

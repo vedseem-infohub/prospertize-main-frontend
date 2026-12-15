@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 };
 
 const ARTICLE_CONFIG: NewsArticleConfig = {
+  path: "/news/the-aggregator-trap-why-revenue-growth-is-killing-restaurant-profits",
   title: "The Aggregator Trap: Why Revenue Growth Is Killing Restaurant Profits",
   date: "March 31, 2026",
   image: "/restaurant-profits.jpeg",

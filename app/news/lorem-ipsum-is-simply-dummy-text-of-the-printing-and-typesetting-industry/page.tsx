@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 };
 
 const ARTICLE_CONFIG: NewsArticleConfig = {
+  path: "/news/lorem-ipsum-is-simply-dummy-text-of-the-printing-and-typesetting-industry",
   title:
     "Why Most Restaurants Fail — And How Expert Consultation Changes Everything",
   date: "December 26, 2025",

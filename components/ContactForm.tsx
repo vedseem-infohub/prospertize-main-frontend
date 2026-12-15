@@ -1,6 +1,20 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import {
+  Suspense,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
+import { useSearchParams } from "next/navigation";
+import {
+  STAGE_OPTIONS,
+  SUPPORT_OPTIONS,
+  resolveStageParam,
+  resolveSupportParam,
+} from "../lib/contact-links";
 
 interface FormValues {
   name: string;
@@ -34,21 +48,34 @@ const INITIAL_VALUES: FormValues = {
   challenge: "",
 };
 
-const STAGE_OPTIONS = [
-  "Concept / pre-opening",
-  "Single operating outlet",
-  "Multi-unit operator",
-  "Franchisor / preparing to franchise",
-  "Independent franchisee",
-  "Other",
-];
+function ContactQueryPrefill({
+  onPrefill,
+}: {
+  onPrefill: (prefill: {
+    stage: string;
+    supportArea: string;
+    service: string;
+  }) => void;
+}) {
+  const searchParams = useSearchParams();
+  const appliedKeyRef = useRef<string>("");
 
-const SUPPORT_OPTIONS = [
-  "Restaurant operating advisory",
-  "Franchisor operating systems",
-  "Independent franchisee support",
-  "Not sure yet",
-];
+  useEffect(() => {
+    const queryKey = searchParams.toString();
+    if (!queryKey || appliedKeyRef.current === queryKey) return;
+
+    const stage = resolveStageParam(searchParams.get("stage"));
+    const supportArea = resolveSupportParam(searchParams.get("support"));
+    const service = searchParams.get("service")?.trim() ?? "";
+
+    if (stage || supportArea || service) {
+      appliedKeyRef.current = queryKey;
+      onPrefill({ stage, supportArea, service });
+    }
+  }, [searchParams, onPrefill]);
+
+  return null;
+}
 
 const inputClassName =
   "block w-full border border-transparent focus:border-[#d69f38] outline-none bg-white/95 rounded-[12px] px-[12px] py-[10px] text-[15px] md:text-[16px] text-[#3d3d3d] placeholder:text-black/75 transition-colors";
@@ -58,14 +85,38 @@ const labelClassName =
 
 export default function ContactForm() {
   const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
+  const [selectedService, setSelectedService] = useState<string>("");
   const [errors, setErrors] = useState<
     Partial<Record<keyof FormValues, string>>
   >({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const isSubmittingRef = useRef(false);
   const [submitStatus, setSubmitStatus] = useState<
     "init" | "submitting" | "sent" | "invalid" | "failed"
   >("init");
   const [responseMessage, setResponseMessage] = useState<string>("");
+
+  const handlePrefill = useCallback(
+    ({
+      stage,
+      supportArea,
+      service,
+    }: {
+      stage: string;
+      supportArea: string;
+      service: string;
+    }) => {
+      setValues((prev) => ({
+        ...prev,
+        stage: prev.stage || stage,
+        supportArea: prev.supportArea || supportArea,
+      }));
+      if (service) {
+        setSelectedService(service);
+      }
+    },
+    []
+  );
 
   const handleChange = (field: keyof FormValues, value: string) => {
     setValues((prev) => ({ ...prev, [field]: value }));
@@ -84,7 +135,7 @@ export default function ContactForm() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (isSubmitting) return;
+    if (isSubmittingRef.current || isSubmitting) return;
 
     const nextErrors: Partial<Record<keyof FormValues, string>> = {};
 
@@ -111,6 +162,7 @@ export default function ContactForm() {
     }
 
     setErrors({});
+    isSubmittingRef.current = true;
     setIsSubmitting(true);
     setSubmitStatus("submitting");
     setResponseMessage("");
@@ -131,6 +183,7 @@ export default function ContactForm() {
           outletsCount: values.outletsCount.trim(),
           supportArea: values.supportArea,
           challenge: values.challenge.trim(),
+          selectedService: selectedService || undefined,
         }),
       });
 
@@ -145,10 +198,12 @@ export default function ContactForm() {
       setSubmitStatus("sent");
       setResponseMessage(SUCCESS_MESSAGE);
       setValues(INITIAL_VALUES);
+      setSelectedService("");
     } catch {
       setSubmitStatus("failed");
       setResponseMessage("");
     } finally {
+      isSubmittingRef.current = false;
       setIsSubmitting(false);
     }
   };
@@ -161,6 +216,10 @@ export default function ContactForm() {
       dir="ltr"
       data-wpcf7-id="124"
     >
+      <Suspense fallback={null}>
+        <ContactQueryPrefill onPrefill={handlePrefill} />
+      </Suspense>
+
       {/* Screen reader status region */}
       <div className="screen-reader-response sr-only">
         <p role="status" aria-live="polite" aria-atomic="true">
@@ -186,6 +245,14 @@ export default function ContactForm() {
         noValidate
         data-status={submitStatus}
       >
+        {selectedService && (
+          <div className="mb-[14px] rounded-[10px] border border-[#d69f38]/40 bg-white/90 px-3.5 py-2.5 text-[13px] md:text-[14px] text-[#3d3d3d]">
+            <span className="font-semibold text-[#1c1c1c]">
+              Selected Service:{" "}
+            </span>
+            <span>{selectedService}</span>
+          </div>
+        )}
         {/* 1. Name* */}
         <div className="mb-[12px]">
           <label htmlFor="contact-name" className={labelClassName}>

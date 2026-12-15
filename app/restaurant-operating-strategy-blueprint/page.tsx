@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 };
 
 const STRATEGY_BLUEPRINT_CONFIG: ServicePathwayConfig = {
+  path: "/restaurant-operating-strategy-blueprint",
   idPrefix: "strategy-blueprint",
   breadcrumbLabel: "Restaurant Operating Strategy Blueprint",
   eyebrow: "RESTAURANT OPERATING STRATEGY BLUEPRINT",
@@ -137,15 +138,15 @@ const STRATEGY_BLUEPRINT_CONFIG: ServicePathwayConfig = {
     },
     {
       label: "Boardroom-to-Floor Execution System",
-      href: "/boardroom-to-floor-execution-system",
+      href: "/boardroom-to-floor-execution",
     },
     {
       label: "Unit Economics & Margin Discipline Audit",
-      href: "/unit-economics-margin-discipline-audit",
+      href: "/unit-economics",
     },
     {
       label: "Scale Readiness Diagnostic",
-      href: "/scale-readiness-diagnostic",
+      href: "/scale-readiness",
     },
     {
       label: "Contact",

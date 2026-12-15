@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
+import JsonLd from "../../components/JsonLd";
+import { buildWebPageSchema } from "../../lib/structured-data";
 
 export const metadata: Metadata = {
   title: "Insights | ProsPertize",
@@ -101,8 +103,22 @@ const CATEGORIES = [
 ];
 
 export default function InsightsPage() {
+  const insightsSchema = buildWebPageSchema({
+    path: "/insights",
+    name: "Insights | ProsPertize",
+    description:
+      "Insights that make restaurant operations better: observations and practical thinking on restaurant economics, systems, leadership, execution, and controlled growth.",
+    pageType: "CollectionPage",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Insights", path: "/insights" },
+    ],
+    image: "/banner-blog-detailed.jpg",
+  });
+
   return (
     <div className="min-h-screen bg-white text-[#3d3d3d] flex flex-col overflow-x-hidden">
+      <JsonLd data={insightsSchema} />
       <Header />
       <main id="main" className="flex-1">
         {/* Inner Banner (.banner.inr) */}

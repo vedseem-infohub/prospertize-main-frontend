@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 };
 
 const BOARDROOM_TO_FLOOR_CONFIG: ServicePathwayConfig = {
+  path: "/boardroom-to-floor-execution",
   idPrefix: "boardroom-to-floor",
   breadcrumbLabel: "Boardroom-to-Floor Execution System",
   eyebrow: "BOARDROOM-TO-FLOOR EXECUTION SYSTEM",
@@ -17,7 +18,7 @@ const BOARDROOM_TO_FLOOR_CONFIG: ServicePathwayConfig = {
   lead: "For restaurants where the plan is clear but execution does not hold consistently across shifts, managers, kitchens, service, and outlets.",
   secondaryLinkLabel: "Start with Operational Diagnostics",
   secondaryLinkHref: "/operational-diagnostics",
-  bannerImage: "/boardroom-to-floor-execution-system-banner.jpg",
+  bannerImage: "/boardroom-to-floor-execution-banner.jpg",
   bannerAlt: "Boardroom-to-Floor Execution System",
   introHeading: "The hidden execution gap",
   introBody:
@@ -143,7 +144,7 @@ const BOARDROOM_TO_FLOOR_CONFIG: ServicePathwayConfig = {
     },
     {
       label: "Scale Readiness Diagnostic",
-      href: "/scale-readiness-diagnostic",
+      href: "/scale-readiness",
     },
     {
       label: "Contact",

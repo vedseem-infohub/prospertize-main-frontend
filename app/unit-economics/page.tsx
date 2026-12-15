@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 };
 
 const UNIT_ECONOMICS_CONFIG: ServicePathwayConfig = {
+  path: "/unit-economics",
   idPrefix: "unit-economics",
   breadcrumbLabel: "Unit Economics & Margin Discipline Audit",
   eyebrow: "UNIT ECONOMICS & MARGIN DISCIPLINE AUDIT",
